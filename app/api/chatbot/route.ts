@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
     }
 
     const system = requestSystemPrompt || DEFAULT_SYSTEM_PROMPT;
-    const modelName = process.env.GROQ_API_MODEL || 'llama3-8b-8192';
+    const modelName = process.env.GROQ_API_MODEL || 'llama-3.1-8b-instant';
 
     const result = await streamText({
       model: groq(modelName),

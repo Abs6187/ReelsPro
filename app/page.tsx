@@ -20,12 +20,10 @@ export default function LandingPage() {
   return (
     <div className="font-sans antialiased max-w-7xl mx-auto px-4 bg-black dark:bg-gray-900">
 
-    {/* Hero Section with Full-Width Background Image */}
-    <section 
-      className="relative bg-no-repeat bg-center pt-20  px-6 md:px-20 items-center justify-center" 
-      style={{ backgroundImage: "url('https://images.pexels.com/photos/1595232/pexels-photo-1595232.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1')" }}
+    {/* Hero Section with Dark Gradient Background */}
+    <section
+      className="relative bg-gradient-to-br from-slate-950 via-blue-950/60 to-black pt-20 px-6 md:px-20 items-center justify-center rounded-2xl overflow-hidden"
     >
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black opacity-60 backdrop-blur-md"></div> {/* Gradient + Blur Effect */}
       <div className="relative z-10 text-center text-white py-32 md:py-48 px-6">
         {/* Hero Title */}
         <h1 className="text-5xl md:text-7xl font-extrabold mb-4 animate__animated animate__fadeIn animate__delay-1s">
@@ -120,11 +118,11 @@ export default function LandingPage() {
           {/* Right Column (Image) */}
           <div className="relative justify-end mx-6">
             <Image
-              src="https://images.pexels.com/photos/5596976/pexels-photo-5596976.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" 
-              alt="About Us" 
+              src="/hackathon/winner-team.jpg"
+              alt="TechMatrix Solvers — Winner of Hack SRIT 2025"
               width={800}
-              height={500}
-              className="rounded-xl shadow-lg w-full h-full md:h-[400px]  object-cover md:object-contain"
+              height={600}
+              className="rounded-xl shadow-lg w-full h-auto object-cover"
             />
           </div>
         </div>
@@ -140,6 +138,13 @@ export default function LandingPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-center">
           {teamData.members.map((member, idx) => (
             <div key={idx} className="bg-gray-900 rounded-xl p-6 text-center hover:shadow-lg transition duration-300">
+              <Image
+                src={member.image}
+                alt={member.name}
+                width={96}
+                height={96}
+                className="w-24 h-24 rounded-full object-cover mx-auto mb-4 ring-2 ring-blue-600"
+              />
               <h3 className="text-xl font-semibold mb-2">{member.name}</h3>
               <p className="text-gray-400 mb-2">{member.role}</p>
               <p className="text-gray-500 text-sm mb-4">{member.period}</p>
@@ -203,8 +208,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Call to Action Section with Image Background */}
-      <section className="py-16  bg-cover md:bg-cover bg-no-repeat  h-full w-full bg-center" style={{ backgroundImage: "url('https://images.pexels.com/photos/1595238/pexels-photo-1595238.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1')" }}>
+      {/* Call to Action Section with Gradient Background */}
+      <section className="py-16 bg-gradient-to-br from-blue-950/70 via-slate-950 to-black rounded-2xl">
         <div className="container text-center text-white py-20">
           <h2 className="text-3xl font-bold mb-4">Start Watching Now</h2>
           <p className="text-lg mb-8 mt-8">Join our community and enjoy unlimited access to videos that inspire and entertain.</p>

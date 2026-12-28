@@ -3,10 +3,10 @@ import { connectToDatabase } from "@/lib/db";
 import { VideoModel as ImportedVideoModel, type IVideo } from "@/models/Video"; 
 import CommentModel, { type IComment } from "@/models/Comment";
 import { getServerSession } from "next-auth";
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { shouldUseMockDatabase, mockModels, MockQuery } from "@/lib/mock-db";
 
-export async function GET(req: NextRequest) {
+export async function GET() {
     try {
         const session = await getServerSession(authOptions);
 

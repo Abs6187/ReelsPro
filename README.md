@@ -1,148 +1,116 @@
 # ReelsPro
 
-## 📌 Project Overview
+[Live App](https://reels-pro-11-qdkr.vercel.app/) · [Documentation Site](https://abs6187.github.io/ReelsPro/) · [Demo Part 1](https://youtu.be/V4u56VDxRTY) · [Demo Part 2](https://youtu.be/b4--EaAh6wA) · [LinkedIn Announcement](https://www.linkedin.com/posts/abhay-gupta-197b17264_id8devhub-microsoft-hacksrit-activity-7327716169660989440-rhot)
 
-🎬 About ReelsPro
-ReelsPro is a platform where users can share and watch short videos. It also has a computer program that can talk to users and help them, and a system to check videos for bad content. The website is designed to be fun and easy to use, and to help people connect with each other through their videos.
+A safe, short-form video sharing platform built with Next.js 15, MongoDB, ImageKit, Gemini AI content moderation, and a Groq-powered assistant. Developed by **Team TechMatrix Solvers** — **1st Place Winner (₹15,000)** at [Hack SRIT 2025](https://unstop.com/hackathons/hacksrit-shri-ram-group-of-institutions-jabalpur-1471613).
 
-## 🖼️ Preview
+## Previews
 
-![ReelsPro Landing Page](public/landing-page.png)
+| [Live Web App](https://reels-pro-11-qdkr.vercel.app/) | [Demo Part 1](https://youtu.be/V4u56VDxRTY) | [Demo Part 2](https://youtu.be/b4--EaAh6wA) |
+| :---: | :---: | :---: |
+| [![ReelsPro landing page preview](public/landing-page.png)](https://reels-pro-11-qdkr.vercel.app/) | [![ReelsPro Part 1 presentation](https://img.youtube.com/vi/V4u56VDxRTY/maxresdefault.jpg)](https://youtu.be/V4u56VDxRTY) | [![ReelsPro Part 2 presentation](https://img.youtube.com/vi/b4--EaAh6wA/hqdefault.jpg)](https://youtu.be/b4--EaAh6wA) |
 
-## 🚀 Features
+## Hack SRIT 2025 — 1st Place Winner (₹15,000)
 
-- **User-friendly interface** for seamless feedback submission
-- **Upload and rendering videos** using Imagekit
-- **AI Chatbot** powered by Groq and Vercel AI SDK for assistance.
-- **Conceptual AI Content Moderation** with providers like Gemini and Groq.
-- **Mobile-responsive design** ensuring accessibility across devices
-- **Optimized performance** with server-side rendering (SSR) and static site generation (SSG)
-- **Modern UI** powered by Tailwind CSS and Shadcn, magicui
-- **Secure API interactions** for data integrity
+ReelsPro won first place at [Hack SRIT 2025](https://unstop.com/hackathons/hacksrit-shri-ram-group-of-institutions-jabalpur-1471613), hosted by Shri Ram Group, Jabalpur (May 10–11, 2025).
 
-## 🔗 Live Demo
+| Winning team | Award ceremony |
+| :---: | :---: |
+| ![TechMatrix Solvers holding the Hack SRIT 2025 winner cheque](public/hackathon/winner-team.jpg) | ![Award ceremony on stage at Hack SRIT 2025](public/hackathon/award-stage.jpg) |
+| Trophy and certificates | Newspaper feature |
+| ![Hack SRIT 2025 winner trophy and certificates](public/hackathon/trophy-certificates.jpg) | ![Hack SRIT 2025 featured in Dainik Bhaskar](public/hackathon/newspaper-feature.jpg) |
 
-Check out the live version of ReelsPro here: [Live Site](https://reelspro-phi.vercel.app/)
+## Key Features
 
-## 📹 Demo & Presentation
+- **Video sharing & streaming:** Upload and serve short-form videos and thumbnails via ImageKit.
+- **AI content moderation:** Automatic moderation of video descriptions and comments powered by Gemini (`gemini-3.5-flash-lite`) with an admin review queue (`/admin/moderation`).
+- **AI helper chatbot:** Interactive assistant powered by Groq (`llama-3.1-8b-instant`) and the Vercel AI SDK (`/api/chatbot`).
+- **Authentication:** Credentials-based sign-up and sign-in via NextAuth v4 and bcryptjs with MongoDB persistence.
+- **Companion browser extension:** Includes `ReelsPRO_Extension/` for client-side NSFW filtering using TensorFlow.js.
+- **Responsive UI:** Built with Tailwind CSS, daisyUI, shadcn/ui, and Magic UI.
 
-### YouTube Videos
+## Tech Stack
 
-#### Part 1 Presentation
-<a href="https://youtu.be/V4u56VDxRTY?si=J6-sYgl_rch84l6B" target="_blank">
-  <img src="https://img.youtube.com/vi/V4u56VDxRTY/maxresdefault.jpg" alt="Part 1 Presentation" width="560" height="315">
-</a>
-[Watch on YouTube](https://youtu.be/V4u56VDxRTY?si=J6-sYgl_rch84l6B)
+- **Frontend:** Next.js 15 (`15.1.12`), React 19, TypeScript, Tailwind CSS, daisyUI, shadcn/ui
+- **Backend & Auth:** Next.js App Router API routes, NextAuth v4, Mongoose / MongoDB Atlas
+- **Media:** ImageKit (`imagekit`, `imagekitio-next`)
+- **AI:** Google Gemini API (moderation), Groq API + Vercel AI SDK (chatbot)
 
-#### Part 2 Presentation
-- [Watch the part 2 presentation on YouTube](https://youtu.be/b4--EaAh6wA?si=42foofFVH0_qq_sp)
+## Local Setup
 
+Use Node.js LTS and install dependencies with legacy peer deps:
 
-### LinkedIn Post
-Check out our project announcement on LinkedIn:
-[![LinkedIn Post](https://img.shields.io/badge/View%20on%20LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/posts/abhay-gupta-197b17264_id8devhub-microsoft-hacksrit-activity-7327716169660989440-rhot?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEDzBUMBKPskMR9oZcihJfH1ggERikM-aeo)
-
-## 🛠 Installation & Setup
-
-To set up and run the project locally, follow these steps:
-
-### Prerequisites
-
-Ensure you have the following installed:
-
-- **Node.js** (Latest LTS version recommended)
-- **npm** or **yarn** for package management
-
-1. **Configure environment variables:**
-   Create a `.env` file in the root directory and define the necessary environment variables:
-   ```sh
-   NEXT_PUBLIC_PUBLIC_KEY=<your-imagekit-next-api-key>
-   IMAGEKIT_PRIVATE_KEY=<your-imagekit-private-api-key>
-   NEXT_PUBLIC_URL_ENDPOINT=<your-imagekit-url-endpoint>
-   GROQ_API_KEY=<your-groq-api-key>
-   GROQ_API_MODEL=<your-groq-api-model>
-   ```
-2. **Run the development server:**
-   ```sh
-   npm run dev  # or yarn dev
-   ```
-3. Open `http://localhost:3000` in your browser to view the application.
-
-## 🔧 Configuration
-
-The application uses environment variables to manage API endpoints and database connections. Update the `.env` file accordingly to ensure smooth functionality.
-
-## 📂 Project Structure
-
-```
-reelsPro/
-   ├──app/
-       ├── api/        # API routes (e.g., chatbot)
-       ├── components/ # Reusable custom made components
-       ├── admin/      # Admin specific pages (moderation, settings)
-       ├── (main)/     # Main application pages (about, contact, services, privacy)
-       ├── layout.tsx   # Layout page
-       ├── page.tsx     # Actual Landing Page
-   ├──components/      # Reusable UI components from shadcn and magicui
-   ├──data/            # Data used at various places
-   ├──lib              # Utilities
-   ├── public/            # Static assets (images, icons, etc.)
-   ├── next.config.ts     # Next.js configuration settings
-   ├── package.json       # Project metadata and dependencies
-   ├── .env.local         # Environment variables (excluded from Git) - Recommended for local development
-   ├── .env               # Environment variables (excluded from Git) - General fallback
+```bash
+npm install --legacy-peer-deps
 ```
 
-## 🏰 Technologies Used
+Create `.env.local` in the project root:
 
-- **Next.js** - React framework for SSR & SSG
-- **TypeScript** - Ensures type safety and scalability
-- **Imagekit** - Uploading and management of videos using imagekit
-- **Groq API & Vercel AI SDK** - Powering the AI Chatbot
-- **Tailwind CSS** - Utility-first CSS framework for rapid styling
-- **ESLint & Prettier** - Code linting and formatting for better maintainability
-- **React-hook-form** - All forms are managed using React Hook Form
-- **Shadcn** - Responsive and clean UI with help of Shadcn
+```env
+MONGODB_URI=<your-mongodb-connection-string>
+NEXTAUTH_SECRET=<your-random-secret>
+NEXTAUTH_URL=http://localhost:3000
 
-## 👨‍💻 Team - TechMatrix Solvers
+NEXT_PUBLIC_PUBLIC_KEY=<your-imagekit-public-key>
+IMAGEKIT_PRIVATE_KEY=<your-imagekit-private-key>
+NEXT_PUBLIC_URL_ENDPOINT=https://ik.imagekit.io/<your-imagekit-id>
 
-This project was developed as part of the [HacksRIT Hackathon](https://unstop.com/hackathons/hacksrit-shri-ram-group-of-institutions-jabalpur-1471613) by:
+GEMINI_API_KEY=<your-gemini-api-key>
+GEMINI_API_ENDPOINT=https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent
+MODERATION_ENABLED=true
 
-- **Kripanshu Gupta** (2022-2026) - MERN Stack Developer
+GROQ_API_KEY=<your-groq-api-key>
+# Optional: GROQ_API_MODEL=llama-3.1-8b-instant
+# Optional for local dev without MongoDB: USE_MOCK_DB=true
+```
 
-  - [LinkedIn](https://www.linkedin.com/in/kripanshu-gupta-a66349261/)
+Start the development server or verify a production build:
 
-- **Abhay Gupta** (2022-2026) - ML & Full-Stack Developer
+```bash
+npm run dev
+# or
+npm run build
+```
 
-  - [LinkedIn](https://www.linkedin.com/in/abhay-gupta-197b17264/)
+Open [http://localhost:3000](http://localhost:3000).
 
-- **Dev Kumar Sharma** (2023-2027) - MERN Stack Developer
+## Project Structure
 
-  - [LinkedIn](https://www.linkedin.com/in/dev-kumar-sharma-38a300286/)
+```text
+ReelsPro/
+├── app/
+│   ├── (app)/                # Authenticated routes (dashboard, upload)
+│   ├── (auth)/               # Login and register pages
+│   ├── admin/                # Moderation review and settings pages
+│   ├── api/                  # API routes (auth, videos, comments, chatbot, imagekit-auth, moderation)
+│   ├── components/           # Shared UI components
+│   ├── about/                # About page with Hack SRIT 2025 showcase & team
+│   ├── contact/, privacy/, services/
+│   └── page.tsx              # Landing page
+├── components/               # Reusable shadcn/ui & Magic UI components
+├── data/                     # Team info, FAQs, features, reviews
+├── lib/                      # DB connection, NextAuth config, AI moderation, env helper
+├── models/                   # Mongoose models (User, Video, Comment)
+├── public/
+│   ├── team/                 # Team member photos
+│   ├── hackathon/            # Hack SRIT 2025 photos
+│   └── landing-page.png      # App preview screenshot
+├── ReelsPRO_Extension/       # Companion browser extension
+├── next.config.ts
+└── package.json
+```
 
-- **Jay Kumar** (2022-2026) - ML & Front-end Developer
+## Team — TechMatrix Solvers
 
-  - [LinkedIn](https://www.linkedin.com/in/jay-kumar-jk/)
+| Kripanshu Gupta | Abhay Gupta | Jay Kumar | Simran Koshta |
+| :---: | :---: | :---: | :---: |
+| <img src="public/team/kripanshu.jpg" alt="Kripanshu Gupta" width="120" /> | <img src="public/team/abhay.jpg" alt="Abhay Gupta" width="120" /> | <img src="public/team/jay.jpg" alt="Jay Kumar" width="120" /> | <img src="public/team/simran.jpg" alt="Simran Koshta" width="120" /> |
+| MERN Stack Developer | ML & Full-Stack Developer | ML & Front-end Developer | Full Stack Developer |
+| 2022–2026 | 2022–2026 | 2022–2026 | 2023–2027 |
+| [LinkedIn](https://www.linkedin.com/in/kripanshu-gupta-a66349261/) | [LinkedIn](https://www.linkedin.com/in/abhay-gupta-197b17264/) | [LinkedIn](https://www.linkedin.com/in/jay-kumar-jk/) | [LinkedIn](https://www.linkedin.com/in/simran-koshta-40b3b2289/) |
 
-- **Simran Koshta** (2023-2027) - Full Stack Developer
-  - [LinkedIn](https://www.linkedin.com/in/simran-koshta-40b3b2289/)
-
-## 🌟 Future Integrations
-
-What makes ReelsPro different from existing platforms:
-
-- WITHOUT Fear of Shame daily Vlog Upload. No Explicit Content
-- Deep AI integration: automatic tagging, moderation, and feed personalization, unlike most platforms that offer only basic AI features
-- Seamless drag-and-drop uploads and real-time media optimization via ImageKit, reducing load times and manual steps
-- Platform-agnostic backend for developers to build custom video apps, not just a consumer-facing social feed
-- Serverless, scalable deployment for cost-effective growth
-- Focus on actionable analytics and future monetization support for creators, beyond simple content sharing
-
-## 🤝 Contributing
-
-We welcome contributions to enhance the project! To contribute:
+## Contributing
 
 1. Fork the repository.
-2. Create a new branch (`feature/your-feature-name`).
-3. Implement your changes and commit.
-4. Push to your forked repository and submit a pull request.
+2. Create a feature branch (`git checkout -b feature/your-feature`).
+3. Commit your changes and open a pull request.

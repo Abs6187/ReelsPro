@@ -1,7 +1,7 @@
 import { authOptions } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/db";
-import { VideoModel as ImportedVideoModel, type IVideo } from "@/models/Video";
-import CommentModel, { type IComment } from "@/models/Comment";
+import { VideoModel as ImportedVideoModel } from "@/models/Video";
+import CommentModel from "@/models/Comment";
 import { getServerSession } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
 import mongoose from 'mongoose';
@@ -13,14 +13,14 @@ interface ContextParams {
     contentId: string;
 }
 
-export async function PUT(req: NextRequest, context: { params: ContextParams }) {
+export async function PUT(req: NextRequest, context: { params: Promise<ContextParams> }) {
+    const { contentType, contentId } = await context.params;
     try {
         const session = await getServerSession(authOptions);
         if (!session || !session.user) {
             return NextResponse.json({ error: "Unauthorized. Admin access required." }, { status: 401 });
         }
 
-        const { contentType, contentId } = context.params;
         const body = await req.json();
         const { status, moderatorReason } = body; 
 
@@ -64,7 +64,7 @@ export async function PUT(req: NextRequest, context: { params: ContextParams }) 
         return NextResponse.json(updatedDocument, { status: 200 });
 
     } catch (error) {
-        const errorLocation = `Error in PUT /api/admin/moderation/${context.params.contentType}/${context.params.contentId}`;
+        const errorLocation = `Error in PUT /api/admin/moderation/${contentType}/${contentId}`;
         console.error(errorLocation + ":", error); // Log actual error
         let errorMessage = "Failed to update moderation status";
         if (error instanceof Error) {

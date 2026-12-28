@@ -1,7 +1,7 @@
 import { authOptions } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/db";
 import CommentModel, { type IComment } from "@/models/Comment";
-import { VideoModel as ImportedVideoModel, type IVideo } from "@/models/Video";
+import { VideoModel as ImportedVideoModel } from "@/models/Video";
 import { getServerSession } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { moderateText } from "@/lib/aiModeration";

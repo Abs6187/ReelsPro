@@ -1,0 +1,12 @@
+creds/
+.env
+.env.*
+.git/
+.next/
+node_modules/
+ReelsPRO_Extension/
+Resources/
+*.pptx
+*.mp4
+*.crx
+*.pem

@@ -25,6 +25,7 @@
 # misc
 .DS_Store
 *.pem
+*.crx
 
 # debug
 npm-debug.log*
@@ -41,3 +42,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local credentials
+creds/
+/creds/

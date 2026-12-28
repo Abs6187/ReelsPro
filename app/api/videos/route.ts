@@ -50,7 +50,7 @@ export async function POST(req:NextRequest){
             description: body.description,
             videoUrl: body.videoUrl,
             thumbnailUrl: body.thumbnailUrl,
-            controls: body.controls || true,
+            controls: body.controls ?? true,
             transformation: {
                 height: 1920,
                 width: 1080,

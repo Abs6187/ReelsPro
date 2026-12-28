@@ -8,7 +8,7 @@ interface ModerationResult {
 }
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const GEMINI_API_ENDPOINT_BASE = process.env.GEMINI_API_ENDPOINT || "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent";
+const GEMINI_API_ENDPOINT_BASE = process.env.GEMINI_API_ENDPOINT || "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
 
 /**
  * Analyzes text content for policy violations using the Gemini API.
@@ -19,6 +19,13 @@ const GEMINI_API_ENDPOINT_BASE = process.env.GEMINI_API_ENDPOINT || "https://gen
 export async function moderateText(text: string, aiProvider: string = 'gemini'): Promise<ModerationResult> {
     if (aiProvider !== 'gemini') {
         console.log(`AI Provider "${aiProvider}" selected, but only "gemini" is currently implemented. Defaulting to Gemini. For ${aiProvider} integration, contact contact2abhaygupta@gmail.com.`);
+    }
+
+    if (process.env.MODERATION_ENABLED === "false") {
+        return {
+            isFlagged: false,
+            category: 'none',
+        };
     }
 
     if (!text || text.trim().length === 0) {
@@ -46,8 +53,9 @@ Valid categories: hate_speech, spam, harassment, self_harm, impersonation, inapp
 Text to analyze: """${text}"""`;
 
     try {
-        const fullApiUrl = `${GEMINI_API_ENDPOINT_BASE}?key=${GEMINI_API_KEY}`;
-        const response = await fetch(fullApiUrl, {
+        const apiUrl = new URL(GEMINI_API_ENDPOINT_BASE);
+        apiUrl.searchParams.set("key", GEMINI_API_KEY);
+        const response = await fetch(apiUrl.toString(), {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

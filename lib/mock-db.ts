@@ -11,21 +11,11 @@
 // This file creates a mock database connection for development without connecting to a real MongoDB instance
 // This helps avoid errors when MongoDB connection is not available
 
-import mongoose, { Connection } from 'mongoose';
+import { Connection } from 'mongoose';
 
 // Mock data storage
 const mockDataStore: Record<string, any[]> = {
-  users: [
-    {
-      _id: "mockAdminUserAbhayGupta", // A unique mock ID
-      email: "contact2abhaygupta@gmail.com",
-      password: "Abhay@6187", // Plaintext password - FOR TESTING ONLY
-      // name: "Abhay Gupta", // The IUser interface doesn't have a 'name' field. Adding if appropriate elsewhere.
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    }
-    // ... any other existing mock users would be preserved by the apply model if they exist here
-  ],
+  users: [],
   videos: [],
   comments: [], // Added for Comment model if it uses mock
 };
@@ -187,13 +177,5 @@ export async function connectToMockDatabase(): Promise<Connection> {
 
 // Export a utility function to determine if we should use the mock DB
 export function shouldUseMockDatabase() {
-  // Check if environment indicates development or test mode
-  // const isDevOrTest = process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test';
-  
-  // Only use mock DB if we're in dev/test AND don't have a valid MongoDB URI
-  // const hasMongoDB = process.env.MONGODB_URI && process.env.MONGODB_URI.startsWith('mongodb');
-  
-  // return isDevOrTest && !hasMongoDB;
-  // return false; // Previous state: Force disable mock database
-  return true; // Force enable mock database. For production, this MUST be false and rely on real DB.
+  return process.env.USE_MOCK_DB === "true";
 } 

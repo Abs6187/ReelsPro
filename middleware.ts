@@ -22,7 +22,13 @@ export default withAuth(
                 }
 
                 if(
-                    pathname === "/" || pathname.startsWith("/api/videos")
+                    pathname === "/" ||
+                    pathname === "/about" ||
+                    pathname === "/contact" ||
+                    pathname === "/services" ||
+                    pathname === "/privacy" ||
+                    pathname.startsWith("/api/videos") ||
+                    pathname.startsWith("/api/chatbot")
                 ){
                     return true
                 }

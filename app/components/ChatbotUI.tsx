@@ -27,7 +27,6 @@ const ChatbotUI: React.FC<ChatbotUIProps> = ({
     error,
     stop,
     reload,
-    setMessages
   } = useChat({
     api: api,
     body: {

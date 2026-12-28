@@ -1,6 +1,6 @@
-import mongoose, { Schema, model, models } from "mongoose";
+import mongoose, { Schema, model, models, Model as MongooseModel } from "mongoose";
 import bcrypt from "bcryptjs";
-import { shouldUseMockDatabase, mockModels } from "@/lib/mock-db";
+import { shouldUseMockDatabase, mockModels, MockCollection } from "@/lib/mock-db";
 
 export interface IUser {
     email: string,
@@ -35,14 +35,14 @@ userSchema.pre("save", async function(next){
 })
 
 // Determine which model to use
-let UserModel;
+let UserModel: MongooseModel<IUser> | MockCollection;
 
 if (shouldUseMockDatabase()) {
     console.log("Using mock User model");
-    UserModel = mockModels.User;
+    UserModel = mockModels.User as MockCollection;
 } else {
     // Use the real Mongoose model
-    UserModel = models?.User || model<IUser>("User", userSchema);
+    UserModel = (models?.User as MongooseModel<IUser>) || model<IUser>("User", userSchema);
 }
 
 export default UserModel;

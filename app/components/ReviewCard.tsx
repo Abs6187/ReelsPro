@@ -1,13 +1,10 @@
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 
 export const ReviewCard = ({
-  img,
   name,
   username,
   body,
 }: {
-  img: string;
   name: string;
   username: string;
   body: string;
@@ -23,7 +20,12 @@ export const ReviewCard = ({
       )}
     >
       <div className="flex flex-row items-center gap-2">
-        <Image className="rounded-full" width="32" height="32" alt="" src={img} />
+        <div
+          aria-hidden="true"
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-700 text-xs font-semibold text-white"
+        >
+          {name.charAt(0).toUpperCase()}
+        </div>
         <div className="flex flex-col">
           <figcaption className="text-sm font-medium dark:text-white">
             {name}
@@ -35,5 +37,3 @@ export const ReviewCard = ({
     </figure>
   );
 };
-
-

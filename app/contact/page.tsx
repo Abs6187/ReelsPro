@@ -13,7 +13,7 @@ const ContactPage = () => {
             <div>
               <h2 className="text-2xl font-semibold mb-6 text-blue-700">Get in Touch</h2>
               <p className="text-gray-300 mb-6">
-                Have questions or need assistance? We're here to help! 
+                Have questions or need assistance? We&apos;re here to help! 
                 Reach out to us using any of the following methods.
               </p>
             </div>

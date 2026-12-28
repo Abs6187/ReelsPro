@@ -206,7 +206,7 @@ const AdminModerationPage = () => {
                     <ul className="space-y-4">
                         {pendingComments.map(comment => (
                             <li key={comment._id} className="p-3 border rounded-md shadow-sm bg-white">
-                                <p className="text-sm text-gray-700 bg-gray-50 p-2 rounded">Comment: <span className="font-mono">"{comment.text}"</span></p>
+                                <p className="text-sm text-gray-700 bg-gray-50 p-2 rounded">Comment: <span className="font-mono">&ldquo;{comment.text}&rdquo;</span></p>
                                 <p className="text-xs text-gray-500 mb-1">ID: {comment._id}</p>
                                 <p className="text-sm">User: <span className="font-semibold">{comment.user?.name || comment.user?._id || 'Unknown User'}</span></p>
                                 <p className="text-sm">On Video: <span className="font-semibold">{comment.video?.title || comment.video?._id || 'Unknown Video'}</span></p>
